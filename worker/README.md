@@ -91,7 +91,8 @@ open write target for anyone who merely finds the URL. The rate limits and a
 human reading the table are what actually hold.
 
 Currently configured: a Telegram bot, `@MoteDesktopFeedbackBot`, delivering to
-the owner's private chat. `NOTIFY_WEBHOOK_URL` holds
+the owner's private chat. The same channel announces each new Mac waitlist
+signup with the address and the current list size. `NOTIFY_WEBHOOK_URL` holds
 `https://api.telegram.org/bot<token>/sendMessage` and `NOTIFY_TARGET` the chat
 id. Rotate the token with `/revoke` in @BotFather, then re-put the secret.
 

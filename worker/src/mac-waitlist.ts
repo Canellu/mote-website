@@ -1,7 +1,8 @@
+import { notify, type NotifyEnv } from "./notify";
 import { isRateLimited } from "./ratelimit";
 import { confirmationEmail } from "./waitlist-email";
 
-interface WaitlistEnv {
+interface WaitlistEnv extends NotifyEnv {
   DB: D1Database;
   RATE_LIMIT: KVNamespace;
   RATE_LIMIT_SALT: string;
@@ -83,7 +84,18 @@ async function sendConfirmation(env: WaitlistEnv, email: string, token: string) 
   }
 }
 
-export async function handleMacWaitlist(request: Request, env: WaitlistEnv) {
+async function announceSignup(env: WaitlistEnv, email: string) {
+  const count = await env.DB.prepare("select count(*) as count from mac_waitlist").first<number>(
+    "count",
+  );
+  await notify(env, {
+    title: "Mac waitlist signup",
+    text: `New Mac waitlist signup: ${email}\nOn the list now: ${count}`,
+    tags: "apple",
+  });
+}
+
+export async function handleMacWaitlist(request: Request, env: WaitlistEnv, ctx: ExecutionContext) {
   const { pathname, searchParams } = new URL(request.url);
   if (pathname === "/api/mac-waitlist/admin" && request.method === "GET") {
     if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) {
@@ -167,5 +179,6 @@ export async function handleMacWaitlist(request: Request, env: WaitlistEnv) {
     await env.DB.prepare("delete from mac_waitlist where unsubscribe_token = ?").bind(token).run();
     return respond(503, { error: "The confirmation email could not be sent. Please try again." });
   }
+  ctx.waitUntil(announceSignup(env, email));
   return respond(200, { ok: true });
 }

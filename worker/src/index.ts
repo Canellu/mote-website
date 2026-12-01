@@ -1,4 +1,4 @@
-import { notify, type NotifyFormat } from "./notify";
+import { feedbackNotice, notify } from "./notify";
 import { handleMacWaitlist } from "./mac-waitlist";
 import { FEEDBACK_RULES, isRateLimited } from "./ratelimit";
 import { validateSubmission } from "./validate";
@@ -103,9 +103,8 @@ async function handleSubmit(request: Request, env: Env, ctx: ExecutionContext) {
   // The reporter should not wait on a webhook round trip to see their report id.
   ctx.waitUntil(
     notify(
-      env.NOTIFY_WEBHOOK_URL,
-      (env.NOTIFY_FORMAT as NotifyFormat) ?? "json",
-      {
+      env,
+      feedbackNotice({
         reportId: id,
         category: submission.category,
         message: submission.message,
@@ -114,8 +113,7 @@ async function handleSubmit(request: Request, env: Env, ctx: ExecutionContext) {
         source: submission.source,
         diagnosticsCode: submission.diagnosticsCode,
         hasDiagnostics: submission.diagnostics !== null,
-      },
-      env.NOTIFY_TARGET,
+      }),
     ),
   );
 
@@ -161,7 +159,7 @@ export default {
       return handleAdminList(request, env);
     }
     if (pathname === "/api/mac-waitlist" || pathname.startsWith("/api/mac-waitlist/")) {
-      return handleMacWaitlist(request, env);
+      return handleMacWaitlist(request, env, ctx);
     }
 
     if (pathname === "/api/health") {
