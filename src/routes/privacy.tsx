@@ -213,7 +213,8 @@ function PrivacyPage() {
             of Mote Desktop and to email you about it. Your address is not used for anything else,
             and signing up is optional and does not affect the Windows app. Resend, an email
             delivery service, sends the emails, starting with a signup confirmation, and so
-            processes your address for that purpose.
+            processes your address for that purpose. When you sign up, the publisher gets a private
+            notification with your address through a messaging app.
           </p>
           <p>
             Your email, the time and version of your consent, and your personal unsubscribe key are
