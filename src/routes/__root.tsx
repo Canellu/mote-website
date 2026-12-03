@@ -118,11 +118,7 @@ function SiteClose() {
             <a className="site-cta" href={storeUrl("web-footer")} target="_blank" rel="noreferrer">
               Get Mote Free
             </a>
-            {/* The features page, from its top. Aimed at the comparison it used to
-                land the reader deep in a page they had not seen yet, with the
-                scrollbar already near its end and no sense of having arrived
-                anywhere. The page opens with its own jump to the comparison. */}
-            <Link className="site-cta site-cta--quiet" to="/features/">
+            <Link className="site-cta site-cta--quiet" to="/features/" hash="compare">
               Compare Free and Pro
             </Link>
           </div>

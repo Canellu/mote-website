@@ -952,7 +952,7 @@ function HomePage() {
                 <path d="M4 10h12m-5-5 5 5-5 5" />
               </svg>
             </Link>
-            <Link to="/features/">
+            <Link to="/features/" hash="compare">
               <span>Compare Free and Mote Pro</span>
               <svg aria-hidden="true" viewBox="0 0 20 20">
                 <path d="M4 10h12m-5-5 5 5-5 5" />

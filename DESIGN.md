@@ -474,3 +474,23 @@ surface above. The four step markers are filled signal orange with a soft glow
 and joined by a thin orange line. Each connector stops just short of the next
 marker and the final step ends the line. On phones, images stay inside the
 content column so the connected number rail remains visible alongside them.
+
+### The features page becomes a bento (December 2026)
+
+The catalog blocks are gone. The dashboard opens the page as the one large
+spotlight, everyday control and setup are bento tiles, PC Sync is a dark band of
+its own, and automations are light cards. A tile shows its title, one line and
+a real capture; the full list opens over the capture with the tile's toggle.
+Opening is click, tap or Enter only, never hover, so the button and what is shown
+always agree, and closed details stay out of the tab order. Escape closes them.
+
+The comparison closes the page again, by the owner's choice. This supersedes the
+September note that it opens the page. The page keeps an outlined jump to it
+under the standfirst, and every link that promises the comparison, the closing
+band's included, now goes to `#compare` rather than to the top. Landing on the
+table is no longer the disorientation the earlier note describes, because the
+reader asked for it and the table is what they see.
+
+Tiles collapse to one column at 58rem and below, where two narrow columns left
+captures floating in empty space. Demo clips carry a pause button, and a clip
+pauses while its tile's details cover it.

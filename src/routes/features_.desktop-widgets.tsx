@@ -148,7 +148,10 @@ function DesktopWidgetsPage() {
         <p className="mt-5 leading-7 text-mote-muted">
           Your free widget works as soon as a bridge is paired, and pairing also starts a 14-day
           Mote Pro trial, so extra widgets and multi-control widgets are free to try too. See the{" "}
-          <Link to="/features/">full feature and tier comparison</Link>, or start with the{" "}
+          <Link to="/features/" hash="compare">
+            full feature and tier comparison
+          </Link>
+          , or start with the{" "}
           <Link to="/guides/control-philips-hue-from-windows/">Windows setup guide</Link>.
         </p>
         <a
