@@ -22,7 +22,7 @@ The theme-paired captures were rendered directly from the sibling application's 
 | `mote-settings-theme-dark.png` | General settings and appearance                             |
 | `mote-bridge-dark.png`         | Bridge selection with Hue Bridge Pro and classic Hue Bridge |
 
-The captures below were supplied from the installed Mote Desktop application. The room-control and scene-gallery labels were changed from `ANTON PC` to `Studio` for the website while preserving the surrounding interface. The placement captures preserve the user's real `TV area`, light positions, and chosen 3D camera angle.
+The captures below were supplied from the installed Mote Desktop application. The room-control and scene-gallery labels were changed from the PC's own name to `Studio` for the website while preserving the surrounding interface, and the blurred copies of that name behind the scene gallery were painted over with the backdrop below them. The placement captures preserve the user's real `TV area`, light positions, and chosen 3D camera angle.
 
 | Website asset                         | Live application view                                     |
 | ------------------------------------- | --------------------------------------------------------- |
