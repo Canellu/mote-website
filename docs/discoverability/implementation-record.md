@@ -159,8 +159,7 @@ apex, so Search Console is verified and only the sitemap submission remains.
 - `vp check --no-fmt` passed with no lint, type, or warning findings in 28 checked files.
 - Formatting passed for the implementation-authored source and supporting records. The copied brief
   was preserved byte-for-byte, and the generated route tree remains excluded by project config. The
-  repository-wide `vp check` still reports pre-existing formatting drift in 56 files, including
-  locally modified Graft wiring; those unrelated files were not rewritten.
+  repository-wide `vp check` still reports pre-existing formatting drift in 56 files.
 - `vp test run` passed: one test file and one route-inventory test.
 - The sitemap generator emitted six canonical URLs.
 - `vp build` passed and prerendered all six public routes, including the setup guide.
@@ -177,9 +176,6 @@ apex, so Search Console is verified and only the sitemap submission remains.
 - Schema.org Validator, Google Rich Results Test, Google URL Inspection, HTTP/redirect checks, and
   analytics/Store account reports remain production/account checks and were not represented as local
   passes.
-- Graft served an automatically refreshed working graph copied from the main checkout for repository
-  orientation. `graft_check_freshness` reported that this worktree has no committed
-  `graft/manifest.json`, so committed-graph freshness could not be certified here.
 
 ## Production verification — 11 September 2026
 
