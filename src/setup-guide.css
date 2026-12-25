@@ -17,6 +17,14 @@
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
+.setup-lede {
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  color: var(--mote-muted);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
 .setup-layout {
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
@@ -103,6 +111,46 @@
 .setup-article strong {
   color: var(--mote-text);
   font-weight: 600;
+}
+.setup-options {
+  margin-bottom: 3rem;
+}
+.setup-article dt {
+  color: var(--mote-text);
+  font-weight: 600;
+}
+.setup-article dd {
+  margin: 0.35rem 0 0;
+  color: var(--mote-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.setup-everyday {
+  margin-top: 3.5rem;
+}
+.setup-everyday__layout {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+.setup-everyday__layout dl {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+.setup-everyday__layout figure {
+  max-width: 18.75rem;
+}
+.setup-everyday__layout img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+@media (min-width: 40rem) {
+  .setup-everyday__layout {
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    gap: 2.5rem;
+  }
 }
 .setup-requirements {
   padding: 1.75rem 2rem;

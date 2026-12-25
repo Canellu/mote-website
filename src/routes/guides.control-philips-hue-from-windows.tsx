@@ -6,9 +6,11 @@ import { pageHead } from "../lib/seo";
 import "../setup-guide.css";
 
 const sections = [
+  { id: "options", label: "Choose an app" },
   { id: "requirements", label: "Before you start" },
   { id: "connect", label: "Connect your bridge" },
   { id: "first-control", label: "Control your lights" },
+  { id: "everyday", label: "Everyday control" },
   { id: "troubleshooting", label: "Troubleshooting" },
   { id: "network", label: "How the connection works" },
 ] as const;
@@ -59,8 +61,14 @@ function SetupGuidePage() {
         <header className="setup-opening">
           <h1>
             Control Philips Hue
-            <br className="hidden sm:block" /> from Windows.
+            <br className="hidden sm:block" /> from your Windows PC.
           </h1>
+          <p className="setup-lede">
+            You can control Philips Hue lights from a PC with a Hue Bridge on your home network and
+            an app made for Windows. This guide uses Mote Desktop, which is free for everyday
+            control. Once it’s connected, you can switch, dim, and color your lights without
+            reaching for your phone.
+          </p>
         </header>
         <div className="setup-layout">
           <aside className="setup-sidebar">
@@ -79,6 +87,35 @@ function SetupGuidePage() {
             </p>
           </aside>
           <article className="setup-article">
+            <section id="options" className="setup-options">
+              <h2>Which Hue app do you need on your PC?</h2>
+              <p className="setup-section-intro">It depends on what you want your lights to do.</p>
+              <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                <div>
+                  <dt>Match your screen or music</dt>
+                  <dd>
+                    The official{" "}
+                    <a
+                      href="https://www.philips-hue.com/en-us/support/topic/sync-desktop-app/100064"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Hue Sync desktop app
+                    </a>{" "}
+                    makes color lights react to what’s on your computer screen or to music. Mote
+                    includes this too, as <Link to="/features/pc-sync/">PC Sync</Link>.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Control rooms, lights, and scenes</dt>
+                  <dd>
+                    Mote Desktop puts power, brightness, color, and Hue scenes on your desktop. It’s
+                    an independent app, not made or endorsed by Signify, the company behind Philips
+                    Hue.
+                  </dd>
+                </div>
+              </dl>
+            </section>
             <section id="requirements" className="setup-requirements">
               <h2>Before you start</h2>
               <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
@@ -208,6 +245,47 @@ function SetupGuidePage() {
                 </li>
               </ol>
             </section>
+            <section id="everyday" className="setup-everyday">
+              <h2>Control your lights while you work</h2>
+              <p className="setup-section-intro">
+                Once your bridge is connected, you don’t need to keep the main window open.
+              </p>
+              <div className="setup-everyday__layout">
+                <dl>
+                  <div>
+                    <dt>From the taskbar</dt>
+                    <dd>
+                      Click Mote’s icon next to the Windows clock to switch and dim lights or pick a
+                      scene. Free covers one room or zone. Mote Pro shows them all.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>From a desktop widget</dt>
+                    <dd>
+                      Keep a room, zone, or light on your desktop. One widget is free, and Mote Pro
+                      adds more. See <Link to="/features/desktop-widgets/">desktop widgets</Link>.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>With keyboard shortcuts</dt>
+                    <dd>
+                      Set shortcuts for lights, rooms, zones, and scenes that work anywhere in
+                      Windows. This is a Mote Pro feature.
+                    </dd>
+                  </div>
+                </dl>
+                <figure>
+                  <ProductCapture
+                    src="/product/mote-taskbar-quick-controls-dark.png"
+                    alt="Mote’s taskbar panel with rooms, brightness sliders, and scenes"
+                    width={744}
+                    height={970}
+                    sizes="(min-width: 40rem) 300px, 80vw"
+                  />
+                  <figcaption>The taskbar panel, shown with Mote Pro.</figcaption>
+                </figure>
+              </div>
+            </section>
             <section id="troubleshooting" className="setup-troubleshooting">
               <h2>Stuck getting connected?</h2>
               <p className="setup-section-intro">Start with the issue you’re seeing.</p>
@@ -296,8 +374,8 @@ function SetupGuidePage() {
               </p>
             </section>
             <p className="setup-reviewed">
-              Reviewed against the Windows release candidate ·{" "}
-              <time dateTime="2026-09-11">11 September 2026</time>
+              Checked against Mote Desktop 0.14.0 ·{" "}
+              <time dateTime="2026-12-25">25 December 2026</time>
             </p>
           </article>
         </div>
@@ -308,9 +386,9 @@ function SetupGuidePage() {
 export const Route = createFileRoute("/guides/control-philips-hue-from-windows")({
   head: () =>
     pageHead({
-      title: "How to Control Philips Hue from Windows | Mote Desktop",
+      title: "How to Control Philips Hue from a Windows PC | Mote Desktop",
       description:
-        "Connect a compatible Hue Bridge to Mote Desktop on Windows, control your first light, and troubleshoot local-network discovery.",
+        "Control Philips Hue lights from your PC with a free Windows app. Connect your Hue Bridge, then switch, dim, and color your lights from the desktop.",
       path: "/guides/control-philips-hue-from-windows",
     }),
   component: SetupGuidePage,
