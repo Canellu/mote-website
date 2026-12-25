@@ -23,8 +23,11 @@ async function main() {
   });
   await context.addInitScript(({ lights, roomZones }) => {
     localStorage.setItem("themeMode", "dark");
+    localStorage.setItem("whats-new-last-seen-version", "9.9.9");
     let callbackId = 0;
+    window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener() {} };
     window.__TAURI_INTERNALS__ = {
+      metadata: { currentWindow: { label: "main" }, currentWebview: { label: "main" } },
       invoke: async (command) => {
         if (command === "get-hue-session")
           return {
@@ -34,6 +37,11 @@ async function main() {
             bridgeIp: "192.168.1.2",
             error: null,
           };
+        if (command === "get-entitlements" || command === "refresh-entitlements")
+          return { pro: "active", household: "inactive", trial: null };
+        if (command === "get-launch-versions") return { previous: "0.14.0", current: "0.14.0" };
+        if (command === "get-regional-defaults")
+          return { region: "US", clock24: false, metric: false };
         if (command === "get-hue-lights") return lights;
         if (command === "get-hue-rooms") return roomZones.filter((x) => x.resourceType === "room");
         if (command === "get-hue-zones") return roomZones.filter((x) => x.resourceType === "zone");
@@ -65,10 +73,24 @@ async function main() {
   }, fixture);
   const page = await context.newPage();
   page.setDefaultTimeout(12000);
+  // The home map only exists in development builds, so film the page as it ships.
+  await page.route("**/src/features/home-map/homeView.ts*", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      /mapFeatureEnabled = import\.meta\.env\.DEV/,
+      "mapFeatureEnabled = false",
+    );
+    if (!body.includes("mapFeatureEnabled = false")) throw new Error("Could not hide the home map");
+    await route.fulfill({ response, body });
+  });
   await page.goto(process.env.MOTE_URL || "http://127.0.0.1:1420");
   await page.getByText("Studio", { exact: true }).waitFor();
   await seed(page);
   await page.getByRole("button", { name: "Send feedback" }).evaluate((el) => {
+    el.style.display = "none";
+  });
+  // Development builds add a plan switcher to the title bar.
+  await page.getByRole("button", { name: "Plan" }).evaluate((el) => {
     el.style.display = "none";
   });
   await page.evaluate(async () => {

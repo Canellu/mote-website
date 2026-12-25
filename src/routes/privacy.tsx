@@ -15,6 +15,7 @@ const sections = [
   { id: "who", label: "Who this policy is from" },
   { id: "on-your-device", label: "What Mote stores on your PC" },
   { id: "local-network", label: "What travels on your local network" },
+  { id: "screen-comfort", label: "Screen comfort and location" },
   { id: "pc-sync", label: "PC Sync, screen capture, and audio" },
   { id: "automations", label: "Automations, the microphone, and the camera" },
   { id: "internet", label: "When Mote reaches the internet" },
@@ -110,6 +111,25 @@ function PrivacyPage() {
           <p>
             Anything else on your network that can already reach your bridge sees that traffic the
             way it would from any other Hue client. Mote does not open your bridge to the internet.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="screen-comfort">Screen comfort and location</h2>
+          <p>
+            You can adjust your screen or schedule changes at fixed times without sharing your
+            location. To follow sunrise and sunset, enter coordinates yourself or choose Use my
+            location. Only when you choose that button does Mote ask Windows for your precise
+            location. Windows location services are covered by{" "}
+            <a className="footer-link" href={MICROSOFT_PRIVACY_URL}>
+              Microsoft’s privacy statement
+            </a>
+            .
+          </p>
+          <p>
+            Mote saves the coordinates you choose with your screen settings on this PC. It
+            calculates sunrise and sunset locally and does not send your coordinates to me. To
+            remove them, clear the location field in the sunrise and sunset settings and save.
           </p>
         </section>
 

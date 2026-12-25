@@ -19,6 +19,64 @@ const work = path.resolve(__dirname, "../node_modules/.cache/feature-demos");
 function installIpc({ lights, roomZones, windowLabel, widget }) {
   localStorage.setItem("themeMode", "dark");
   localStorage.setItem("whats-new-last-seen-version", "9.9.9");
+  window.isTauri = true;
+  localStorage.setItem(
+    "mote-tray-panel-config-display",
+    JSON.stringify({ order: ["comfort", "shortcuts"], spaces: {} }),
+  );
+  const day = { kelvin: 6200, brightness: 90 };
+  const night = { kelvin: 3400, brightness: 55 };
+  const display = {
+    settings: {
+      enabled: true,
+      byHand: day,
+      timing: "fixed",
+      day,
+      night,
+      dayMinute: 420,
+      nightMinute: 1200,
+      latitude: null,
+      longitude: null,
+      offsetMinutes: 0,
+      transitionMode: "custom",
+      transitionMinutes: 60,
+      fadeMillis: 100,
+      warmthStep: 100,
+      brightnessStep: 5,
+      shortcutMode: "hold",
+      confirmNightLightOff: false,
+      links: [],
+    },
+    status: {
+      enabled: true,
+      scheduled: true,
+      control: "schedule",
+      paused: false,
+      profile: night,
+      nextChange: null,
+      sunrise: null,
+      sunset: null,
+      usingFixedHours: true,
+      automation: null,
+      message: null,
+    },
+  };
+  localStorage.setItem(
+    "mote-keyboard-shortcuts-v1",
+    JSON.stringify(
+      ["warmer", "cooler", "brighter", "dimmer"].map((targetId, i) => ({
+        id: targetId,
+        targetId,
+        targetName: targetId,
+        targetKind: "display",
+        action: "activate",
+        bridgeId: "demo",
+        enabled: true,
+        brightness: 100,
+        accelerator: "Alt+" + (i + 1),
+      })),
+    ),
+  );
   let callbackId = 0;
   const listeners = {};
   window.__CAPTURE_LISTENERS__ = listeners;
@@ -33,6 +91,16 @@ function installIpc({ lights, roomZones, windowLabel, widget }) {
       if (command === "plugin:event|listen") {
         (listeners[args.event] ??= []).push(args.handler);
         return args.handler;
+      }
+      if (command === "get-display-comfort") return display;
+      if (command === "control-display-comfort") {
+        const manual = args.action.kind === "manual";
+        display.status = {
+          ...display.status,
+          control: manual ? "manual" : "schedule",
+          profile: manual ? args.action.profile : night,
+        };
+        return display.status;
       }
       if (command === "tray-panel-ready")
         return { open: false, anchor: { horizontal: "right", vertical: "bottom" } };
@@ -331,7 +399,7 @@ async function stageTaskbar(page, trayIcon) {
         <span class="tray">${glyph('<path d="M4 10l4-4 4 4"/>')}</span>
         <span class="tray" id="capture-mote-icon"><img src="${trayIcon}" alt=""></span>
         <span class="tray icons">${glyph('<path d="M2 6.5a9 9 0 0 1 12 0M4.3 9a5.6 5.6 0 0 1 7.4 0M6.6 11.5a2.2 2.2 0 0 1 2.8 0"/>')}${glyph('<path d="M3 6h2.5L9 3v10L5.5 10H3zM11.5 5.5a3.5 3.5 0 0 1 0 5"/>')}</span>
-        <span class="tray clock">9:41 PM<br>11/26/2026</span>`;
+        <span class="tray clock">9:41 PM<br>12/24/2026</span>`;
       document.body.append(bar);
     },
     { trayIcon, stage: flyoutStage },
@@ -352,7 +420,7 @@ async function recordFlyout(browser) {
   );
   await context.addInitScript(installIpc, { ...fixture, windowLabel: "tray-panel" });
   const page = await context.newPage();
-  await page.clock.install();
+  await page.clock.install({ time: new Date(2026, 11, 24, 21, 41) });
   page.setDefaultTimeout(12000);
   page.on("pageerror", (error) => console.error(error.message));
   await page.goto(`${appUrl}/?window=tray-panel`);
@@ -373,6 +441,12 @@ async function recordFlyout(browser) {
   ffmpeg.stdin.on("error", () => {});
   const rec = recorder(page, ffmpeg, start);
   const icon = page.locator("#capture-mote-icon");
+  /** Kept in the cache for the Microsoft Store screenshots in mote-desktop. */
+  const still = (file) =>
+    page.screenshot({
+      style: "#capture-pointer { visibility:hidden !important; }",
+      path: path.join(work, `${file}.png`),
+    });
   const studioOn = async () =>
     page.evaluate(() => {
       const state = window.__CAPTURE_STORE__.getState();
@@ -404,24 +478,40 @@ async function recordFlyout(browser) {
     const studioBrightness = page.getByRole("slider", { name: "Studio brightness", exact: true });
     await rec.dragSlider(studioBrightness, 0.82, 0.32);
     if ((await studioOn()).brightness > 50) throw new Error("Studio did not dim");
-    await rec.hold(0.8);
-    await rec.click(page.getByRole("button", { name: "Toggle scenes for Studio" }));
-    await page.getByText("Relax", { exact: true }).waitFor();
-    await rec.hold(0.8);
-    await rec.click(page.getByText("Relax", { exact: true }), 0.6);
+    await rec.hold(0.5);
+    const scenes = page.getByRole("button", { name: /scenes for Studio/ });
+    await rec.click(scenes);
+    await rec.click(page.getByText("Relax", { exact: true }), 0.7);
+    await rec.hold(0.6);
+    await rec.click(page.getByText("Retro current", { exact: true }), 0.7);
+    await rec.hold(0.6);
+    await rec.click(scenes);
+    const studio = page.getByText("Studio", { exact: true });
+    await rec.click(studio);
+    await rec.hold(0.4);
+    const lamp = page.getByRole("slider", { name: "Desk lamp brightness", exact: true });
+    await rec.dragSlider(lamp, (await lamp.evaluate((el) => Number(el.value))) / 100, 0.35);
+    await still("mote-taskbar-lights-dark");
+    await rec.hold(0.7);
+    await rec.click(studio);
+    await rec.click(page.getByRole("tab", { name: "Screen" }));
     await rec.hold(1);
-    await rec.click(page.getByText("Retro current", { exact: true }), 0.6);
-    await rec.hold(1.2);
-    await rec.click(page.getByRole("switch", { name: "Toggle Lounge" }), 0.5);
-    if (
-      await page.evaluate(
-        () =>
-          window.__CAPTURE_STORE__.getState().roomZones.find((space) => space.id === "lounge")
-            .anyOn,
-      )
-    )
-      throw new Error("Lounge did not switch off");
-    await rec.hold(1.2);
+    await still("mote-taskbar-screen-dark");
+    const comfort = page.getByRole("region", { name: "Screen comfort" });
+    await comfort.screenshot({
+      style: "#capture-pointer { visibility:hidden !important; }",
+      path: path.join(work, "mote-screen-comfort-dark.png"),
+    });
+    await rec.dragSlider(
+      page.getByRole("slider", { name: "Screen brightness", exact: true }),
+      0.55,
+      0.3,
+    );
+    await rec.hold(0.7);
+    await rec.click(page.getByRole("button", { name: "Back to schedule" }));
+    await rec.hold(0.9);
+    await rec.click(page.getByRole("tab", { name: "Lights" }));
+    await rec.hold(0.8);
     // A desktop click beside the panel; in the app, Windows hides the panel on focus loss.
     await rec.move(34, 150, 0.8);
     await page.mouse.down();
@@ -442,6 +532,11 @@ async function recordFlyout(browser) {
     if (!ffmpeg.stdin.writableEnded) ffmpeg.kill();
     await context.close();
   }
+  if (!process.env.MOTE_DRY_RUN)
+    await fs.copyFile(
+      path.join(work, "mote-screen-comfort-dark.png"),
+      path.join(out, "mote-screen-comfort-dark.png"),
+    );
   return name;
 }
 

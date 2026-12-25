@@ -244,11 +244,11 @@
   gap: 1rem;
 }
 .bento--control {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.28fr) minmax(0, 0.72fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: minmax(clamp(31rem, 42vw, 37rem), auto) minmax(32rem, auto);
   grid-template-areas:
     "room room taskbar"
-    "widgets scenes scenes";
+    "widgets comfort scenes";
 }
 .bento--setup {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -261,6 +261,12 @@
 }
 #taskbar {
   grid-area: taskbar;
+}
+#screen-comfort {
+  grid-area: comfort;
+}
+#screen-comfort .bento-tile__media picture {
+  --capture-ratio: 0.757;
 }
 #widgets {
   grid-area: widgets;
@@ -858,7 +864,17 @@
     grid-auto-rows: auto;
     grid-template-areas: none;
   }
-  .bento > :is(#room-control, #taskbar, #widgets, #scenes, #sync-box, #hardware, #preferences) {
+  .bento
+    > :is(
+      #room-control,
+      #taskbar,
+      #widgets,
+      #screen-comfort,
+      #scenes,
+      #sync-box,
+      #hardware,
+      #preferences
+    ) {
     grid-area: auto;
   }
   .bento-tile__body {

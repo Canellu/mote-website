@@ -11,9 +11,10 @@ and the app's own controls and optimistic updates produce the visible changes.
 capture-only desktop wallpaper and Windows-style taskbar strip that carries
 Mote's tray icon from `mote-desktop/src-tauri/icons/32x32.png`. The pointer clicks
 the icon, the panel flies in above the taskbar at the right edge, Studio is dimmed,
-its scenes open, Relax and then Retro current are applied, Lounge is switched off,
-and a desktop click dismisses the panel. The last frame matches the first, so the
-clip loops without a jump.
+Relax and Retro current are applied from its palette, and the desk lamp is turned
+down. The pointer switches to Screen, lowers the display brightness, returns to the
+schedule and dismisses the panel. The last frame matches the first, so the clip
+loops without a jump.
 
 The taskbar, wallpaper, pointer, and icon hover state are drawn by the script.
 The panel's open and close are driven by the `tray-panel-visibility` event the
@@ -77,8 +78,8 @@ app or bridge latency.
 Output goes to `node_modules/.cache/feature-demos` first. Only after every
 requested capture succeeds does the script copy `mote-taskbar-flyout-demo.webm`,
 `.mp4`, and the `.png` poster (the panel just after it opens) into
-`public/product`. The script checks that Studio dims and Lounge turns off in the
-app state and fails without publishing if they don't.
+`public/product`. The Screen comfort card is also saved as `mote-screen-comfort-dark.png`. The script checks that Studio dims before continuing. Two stills of the panel stay in the
+cache for the Microsoft Store screenshots in `mote-desktop`.
 
 Inspect the exported video before accepting a new capture, for example by pulling
 stills with `ffmpeg -ss <seconds> -i <video> -frames:v 1 still.png`. Run

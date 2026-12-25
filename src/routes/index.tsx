@@ -136,7 +136,12 @@ const faqItems = [
   {
     question: "What is included in Mote Pro?",
     answer:
-      "Mote Pro adds global keyboard shortcuts, automations for calls, locking your PC, focus sessions, presence, and calendars, advanced and additional widgets, a custom dashboard layout, more than one Sync Box, and multiple saved Hue Bridges. Every Pro feature is free to try for 14 days, starting when you pair your first bridge. After that it is a one-time Microsoft Store purchase rather than a subscription.",
+      "Mote Pro adds screen schedules, a Screen tab on the taskbar, global keyboard shortcuts, automations for calls, locking your PC, focus sessions, presence, and calendars, advanced and additional widgets, a custom dashboard layout, more than one Sync Box, and multiple saved Hue Bridges. Every Pro feature is free to try for 14 days, starting when you pair your first bridge. After that it is a one-time Microsoft Store purchase rather than a subscription.",
+  },
+  {
+    question: "Can Mote make my screen warmer at night?",
+    answer:
+      "Yes, on supported SDR displays. Turn off Windows Night light, then click the sun on Home to adjust warmth and brightness for free. Mote Pro can ease into your evening settings at a time you choose or follow sunrise and sunset. You can preview the schedule and pause it whenever you like.",
   },
   {
     question: "Can I sync my lights with my screen?",
@@ -838,6 +843,37 @@ function HomePage() {
 
       <MacWaitlist />
 
+      <section className="cx-statement cx-shell cx-reveal" aria-labelledby="cx-taskbar-title">
+        <div className="cx-section-head">
+          <h2 id="cx-taskbar-title">Your lights, one click from the taskbar.</h2>
+          <p>
+            Click Mote’s icon next to the clock to dim a single lamp, switch a room off or set a
+            scene. With Pro, switch to the Screen tab to adjust warmth and brightness. Each tab
+            remembers its own layout.
+          </p>
+          <Link
+            className="cx-button cx-button--quiet justify-self-start max-sm:justify-self-center"
+            to="/features/"
+            hash="taskbar"
+          >
+            Explore taskbar quick controls
+          </Link>
+        </div>
+        <figure className="cx-statement-visual cx-statement-visual--demo">
+          <LoopingDemo
+            src="/product/mote-taskbar-flyout-demo"
+            poster="/product/derived/mote-taskbar-flyout-demo-920.webp"
+            label="Mote opens from the taskbar. Studio is dimmed, two scenes are tried, the desk lamp is turned down, and the Screen tab dims the display before returning to its schedule"
+            width={FLYOUT_DEMO_WIDTH}
+            height={FLYOUT_DEMO_HEIGHT}
+          />
+          <figcaption>
+            <i aria-hidden="true" />
+            Mote Pro taskbar flyout
+          </figcaption>
+        </figure>
+      </section>
+
       <section className="cx-statement cx-shell cx-reveal" aria-labelledby="cx-statement-title">
         <div className="cx-section-head">
           <h2 id="cx-statement-title">Control the room from a desktop widget, not your phone.</h2>
@@ -869,36 +905,6 @@ function HomePage() {
           <figcaption>
             <i aria-hidden="true" />
             Widget and Cartoon mascot
-          </figcaption>
-        </figure>
-      </section>
-
-      <section className="cx-statement cx-shell cx-reveal" aria-labelledby="cx-taskbar-title">
-        <div className="cx-section-head">
-          <h2 id="cx-taskbar-title">Your lights, one click from the taskbar.</h2>
-          <p>
-            Click Mote’s icon next to the Windows clock to open quick controls. Switch lights on or
-            off, dim a room, or set a scene without opening the main window.
-          </p>
-          <Link
-            className="cx-button cx-button--quiet justify-self-start max-sm:justify-self-center"
-            to="/features/"
-            hash="taskbar"
-          >
-            Explore taskbar quick controls
-          </Link>
-        </div>
-        <figure className="cx-statement-visual cx-statement-visual--demo">
-          <LoopingDemo
-            src="/product/mote-taskbar-flyout-demo"
-            poster="/product/derived/mote-taskbar-flyout-demo-920.webp"
-            label="Clicking Mote's taskbar icon opens the flyout, where a room is dimmed, a scene is applied, and a room is switched off"
-            width={FLYOUT_DEMO_WIDTH}
-            height={FLYOUT_DEMO_HEIGHT}
-          />
-          <figcaption>
-            <i aria-hidden="true" />
-            Mote Pro taskbar flyout
           </figcaption>
         </figure>
       </section>

@@ -62,12 +62,12 @@ const controlTiles: Tile[] = [
     id: "taskbar",
     tiers: ["Free", "Mote Pro"],
     title: "Taskbar quick controls",
-    summary: "Switches, sliders, and scenes one click from the clock. Shown with Mote Pro.",
+    summary: "Dim one lamp or a whole room from the Windows taskbar. Shown with Pro.",
     details: [
       "Drag Mote’s icon out of the hidden icons menu so it stays visible next to the clock, then click it",
-      "Switch all lights on or off, dim a room or zone, and apply or play supported scenes",
-      "Choose one room or zone in Free",
-      "With Mote Pro, show or hide rooms and zones, drag to reorder them, and choose which brightness sliders and scenes appear",
+      "Click a room or zone to control individual lights. Click the palette for scenes",
+      "Choose one room or zone for free. In Customize, click the icon to pick the Mote logo, a light bulb or the mascot",
+      "With Pro, reorder rooms and zones, choose which sliders, scenes and lights start open, and customize the Screen tab separately",
     ],
     frame: "violet",
     media: {
@@ -75,7 +75,7 @@ const controlTiles: Tile[] = [
       src: "/product/mote-taskbar-flyout-demo",
       poster: "/product/derived/mote-taskbar-flyout-demo-920.webp",
       label:
-        "Clicking Mote’s taskbar icon opens the flyout, where a room is dimmed, a scene is applied, and a room is switched off",
+        "Mote opens from the taskbar. Studio is dimmed, two scenes are tried, the desk lamp is turned down, and the Screen tab dims the display before returning to its schedule",
       width: 460,
       height: 720,
     },
@@ -108,6 +108,26 @@ const controlTiles: Tile[] = [
       height: 460,
     },
     more: { to: "/features/desktop-widgets/", label: "All widget options" },
+  },
+  {
+    id: "screen-comfort",
+    tiers: ["Free", "Mote Pro"],
+    title: "Screen comfort",
+    summary: "Make your screen warmer or dimmer for free. With Pro, let it change with the sun.",
+    details: [
+      "On a supported SDR display, turn off Windows Night light and click the sun on Home to adjust warmth and brightness",
+      "With Pro, set your own hours or follow sunrise and sunset. Preview the day on the chart",
+      "Pro adds keyboard shortcuts, settings for automations and a Screen tab on the taskbar",
+    ],
+    frame: "amber",
+    media: {
+      kind: "capture",
+      src: "/product/mote-screen-comfort-dark.png",
+      alt: "Mote Pro’s Screen comfort chart with a cooler day and a warmer, dimmer evening starting at 8 PM",
+      width: 692,
+      height: 914,
+      sizes: "auto, (max-width: 58rem) 70vw, 22rem",
+    },
   },
   {
     id: "scenes",
@@ -264,6 +284,8 @@ const comparisonRows: { name: string; free: ComparisonValue; pro: ComparisonValu
   { name: "Mascot styles", free: "Cartoon", pro: "All five" },
   { name: "Widget theme, size, corners, and placement", free: false, pro: true },
   { name: "Taskbar quick controls", free: "One room or zone", pro: "All, custom layout" },
+  { name: "Screen warmth and brightness", free: "Manual", pro: "Manual or scheduled" },
+  { name: "Screen tab and screen shortcuts", free: false, pro: true },
   { name: "Dashboard layout", free: "Standard", pro: "Custom" },
   { name: "Global keyboard shortcuts", free: false, pro: true },
   // Every automation since app 0.6.0. Mirrors the in-app comparison in
@@ -583,9 +605,9 @@ function FeaturesPage() {
         <h1>Everything Mote Desktop does</h1>
         <p>
           Mote keeps Philips Hue lights, rooms, zones, and scenes available while you use your PC.
-          Everyday control and PC Sync are free. Mote Pro adds multiple bridges and Sync Boxes,
-          advanced widgets, custom dashboard layouts, global shortcuts, and automations, and all of
-          it is free to try for 14 days.
+          Everyday control, manual screen adjustments and PC Sync are free. Mote Pro adds screen
+          schedules, multiple bridges and Sync Boxes, advanced widgets, custom dashboard layouts,
+          global shortcuts, and automations, and all of it is free to try for 14 days.
         </p>
         <nav className="features-jump" aria-label="On this page">
           <a href="#everyday">Everyday control</a>
